@@ -28,11 +28,11 @@ function love.createhandlers()
 
 	-- Standard callback handlers.
 	love.handlers = setmetatable({
-		keypressed = function (b,s,r)
-			if love.keypressed then return love.keypressed(b,s,r) end
+		keypressed = function (b,s,r,w)
+			if love.keypressed then return love.keypressed(b,s,r,w) end
 		end,
-		keyreleased = function (b,s)
-			if love.keyreleased then return love.keyreleased(b,s) end
+		keyreleased = function (b,s,w)
+			if love.keyreleased then return love.keyreleased(b,s,w) end
 		end,
 		textinput = function (t)
 			if love.textinput then return love.textinput(t) end
@@ -40,14 +40,14 @@ function love.createhandlers()
 		textedited = function (t,s,l)
 			if love.textedited then return love.textedited(t,s,l) end
 		end,
-		mousemoved = function (x,y,dx,dy,t)
-			if love.mousemoved then return love.mousemoved(x,y,dx,dy,t) end
+		mousemoved = function (x,y,dx,dy,t,w)
+			if love.mousemoved then return love.mousemoved(x,y,dx,dy,t,w) end
 		end,
-		mousepressed = function (x,y,b,t,c)
-			if love.mousepressed then return love.mousepressed(x,y,b,t,c) end
+		mousepressed = function (x,y,b,t,c,w)
+			if love.mousepressed then return love.mousepressed(x,y,b,t,c,w) end
 		end,
-		mousereleased = function (x,y,b,t,c)
-			if love.mousereleased then return love.mousereleased(x,y,b,t,c) end
+		mousereleased = function (x,y,b,t,c,w)
+			if love.mousereleased then return love.mousereleased(x,y,b,t,c,w) end
 		end,
 		wheelmoved = function (x,y,px,py,dir)
 			if love.wheelmoved then return love.wheelmoved(x,y,px,py,dir) end

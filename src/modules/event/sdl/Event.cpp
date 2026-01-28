@@ -300,6 +300,7 @@ Message *Event::convert(const SDL_Event &e)
 		vargs.emplace_back(txt, strlen(txt));
 		vargs.emplace_back(txt2, strlen(txt2));
 		vargs.emplace_back(e.key.repeat != 0);
+		vargs.emplace_back((double) e.key.which);
 		msg = new Message("keypressed", vargs);
 		break;
 	case SDL_EVENT_KEY_UP:
@@ -313,6 +314,7 @@ Message *Event::convert(const SDL_Event &e)
 
 		vargs.emplace_back(txt, strlen(txt));
 		vargs.emplace_back(txt2, strlen(txt2));
+		vargs.emplace_back((double) e.key.which);
 		msg = new Message("keyreleased", vargs);
 		break;
 	case SDL_EVENT_TEXT_INPUT:
@@ -333,6 +335,7 @@ Message *Event::convert(const SDL_Event &e)
 			double y = (double) e.motion.y;
 			double xrel = (double) e.motion.xrel;
 			double yrel = (double) e.motion.yrel;
+			double which = (double) e.motion.which;
 
 			// SDL reports mouse coordinates outside the window bounds when click-and-
 			// dragging. For compatibility we clamp instead since user code may not be
@@ -348,6 +351,7 @@ Message *Event::convert(const SDL_Event &e)
 			vargs.emplace_back(xrel);
 			vargs.emplace_back(yrel);
 			vargs.emplace_back(e.motion.which == SDL_TOUCH_MOUSEID);
+			vargs.emplace_back(which);
 			msg = new Message("mousemoved", vargs);
 		}
 		break;
@@ -377,6 +381,7 @@ Message *Event::convert(const SDL_Event &e)
 			vargs.emplace_back((double) button);
 			vargs.emplace_back(e.button.which == SDL_TOUCH_MOUSEID);
 			vargs.emplace_back((double) e.button.clicks);
+			vargs.emplace_back((double) e.button.which);
 
 			bool down = e.type == SDL_EVENT_MOUSE_BUTTON_DOWN;
 			msg = new Message(down ? "mousepressed" : "mousereleased", vargs);
